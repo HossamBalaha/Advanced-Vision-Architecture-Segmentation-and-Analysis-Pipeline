@@ -1,0 +1,10 @@
+# The pipeline's project site — the published Sphinx documentation and
+# research pages; nothing sensitive is served. Default: allow indexing.
+# The canonical served copy ships with the GitHub Pages deployment
+# (built from docs/ by the publish workflow); this root copy keeps the
+# policy visible for any other hosting of the repository.
+User-agent: *
+Allow: /
+
+# Update the host to the deployment root (GitHub Pages, custom domain, …)
+Sitemap: https://hossambalaha.github.io/Advanced-Vision-Architecture-Segmentation-and-Analysis-Pipeline/sitemap.xml

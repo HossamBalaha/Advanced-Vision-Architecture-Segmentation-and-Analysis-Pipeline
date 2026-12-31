@@ -1,0 +1,42 @@
+# This CITATION.cff file describes the software for citation purposes.
+# It follows the Citation File Format (CFF) specification version 1.2.0.
+# GitHub renders this file in the repository's "Cite this repository"
+# dialog. The `version` and `date-released` fields follow the repository's
+# CHANGELOG.md; the release workflow (.github/workflows/release.yml)
+# refuses a tag whose version does not match the one below, so citation
+# and release can never drift apart.
+cff-version: 1.2.0
+message: "If you use this Advanced Vision Architecture Segmentation and Analysis Pipeline in your research, please cite it using the metadata in this file."
+type: software
+title: "Advanced Vision Architecture Segmentation and Analysis Pipeline"
+version: "2026-12-31"
+date-released: "2026-12-31"
+authors:
+  - given-names: "Hossam Magdy"
+    family-names: "Balaha"
+    orcid: "https://orcid.org/0000-0002-0686-4411"
+    email: "h3ossam@gmail.com"
+    affiliation: "Bioengineering Department, J.B. Speed School of Engineering, University of Louisville, USA"
+    website: "https://hossambalaha.github.io/"
+repository-code: "https://github.com/HossamBalaha/Advanced-Vision-Architecture-Segmentation-and-Analysis-Pipeline"
+url: "https://github.com/HossamBalaha/Advanced-Vision-Architecture-Segmentation-and-Analysis-Pipeline"
+keywords:
+  - "image segmentation"
+  - "U-Net"
+  - "PyTorch"
+  - "boundary metrics"
+  - "uncertainty quantification"
+  - "selective prediction"
+  - "model fusion"
+  - "medical image analysis"
+  - "dataset cartography"
+  - "calibration"
+abstract: >-
+  A research PyTorch pipeline for image segmentation built on a training grid over sixteen U-Net-family
+  architectures. The pipeline covers result aggregation, interpretation visualizations, pixel calibration,
+  robustness perturbation analysis, representation learning embeddings, minority-class precision-recall
+  curves, cross-experiment statistics, inference efficiency profiling, threshold optimization, segmentation
+  error stability, ablation effect decomposition, uncertainty decomposition, dataset cartography, selective
+  prediction, accuracy-efficiency Pareto analysis, and boundary agreement, together with a model-zoo study
+  and a Top-K fusion study. All phases are self-contained scripts driven by a single configuration file.
+license: "Academic and Non-Commercial License (see the LICENSE file)"

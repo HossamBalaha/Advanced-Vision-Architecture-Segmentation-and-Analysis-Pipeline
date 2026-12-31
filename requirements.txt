@@ -1,0 +1,27 @@
+# Requirements for the Advanced Vision Architecture Segmentation and Analysis Pipeline.
+# Python 3.10 or newer is required (see README.md - Environment Setup).
+# For CUDA-enabled builds, install PyTorch (torch, torchvision, torchaudio) first
+# using the command published at https://pytorch.org/get-started/locally/
+# that matches your CUDA version, then install this file.
+#
+# HMB Helpers note: the phase scripts import the 0.8.0 module layout
+# (HMB.LoggingHelper, HMB.SerializationHelper, HMB.PlotsHelper,
+# HMB.StringsHelper). Version 0.8.0 is published on PyPI, so the pin below
+# resolves normally from the index; the 0.6.0 release (2026-12-08) carried
+# the retired layout and is no longer selected by the constraint.
+
+numpy
+seaborn
+matplotlib
+scikit-learn
+scipy
+pillow
+pyyaml
+tqdm
+pandas
+torch
+torchvision
+psutil
+nvidia-ml-py
+umap-learn
+hmb-helpers[cv,pytorch]>=0.8.0

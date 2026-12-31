@@ -1,0 +1,19 @@
+# GitHub issue templates for the pipeline repository.
+#
+# Two intake paths, matching the reporting policy described in
+# CONTRIBUTING.md:
+#   - "Segmentation pipeline bug" — anything reproducible against this
+#     repository's phase scripts, configuration contract, or artifacts.
+#   - "Feature request" — proposed architectures, losses, analysis
+#     phases, or configuration options.
+#
+# Security reports deliberately have NO issue template: SECURITY.md
+# directs them to the maintainer's email instead of public issues.
+blank_issues_enabled: false
+contact_links:
+  - name: "🔒 Security vulnerability (do NOT open an issue)"
+    url: "https://github.com/HossamBalaha/Advanced-Vision-Architecture-Segmentation-and-Analysis-Pipeline/blob/master/SECURITY.md"
+    about: "Please follow SECURITY.md and email the maintainer instead of opening a public issue."
+  - name: "💬 Questions about the pipeline's methods"
+    url: "mailto:h3ossam@gmail.com"
+    about: "Academic inquiries, permissions, and feedback go directly to the author by email."

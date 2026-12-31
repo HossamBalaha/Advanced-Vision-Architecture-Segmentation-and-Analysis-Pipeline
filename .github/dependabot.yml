@@ -1,0 +1,58 @@
+# Dependabot — the repository's dependency bot.
+#
+# Two ecosystems are watched:
+#
+#   "pip" — requirements.txt is scanned for version constraints to bump.
+#     Most entries are deliberately unversioned (the pipeline teaches the
+#     current scientific stack, not pinned releases), so the watched
+#     constraint is the HMB Helpers pin: requirements.txt carries
+#     `hmb-helpers[cv,pytorch]>=0.8.0` because the phase scripts import
+#     the 0.8.0 module layout, and Dependabot verifies the pin against
+#     PyPI, where 0.8.0 is published (the interim git-install fallback is
+#     retired).
+#     Pin exact versions in your own environment when reproducibility
+#     demands it.
+#
+#   "github-actions" — every workflow under .github/workflows/ is scanned
+#     for pinned action versions (actions/checkout@v7, …) and bumped when
+#     new majors release, keeping the pipelines on actions that target the
+#     runners' current Node.js runtime.
+#
+# The pipeline's phase scripts, segmentation methods, and experiment
+# grids are NOT touched by Dependabot — only the dependency manifests and
+# the workflow pins. Scientific changes go through the review process
+# described in CONTRIBUTING.md (and are recorded in CHANGELOG.md), never
+# through a bot.
+version: 2
+updates:
+  # Python package requirements (requirements.txt).
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      # Weekly is enough: the manifest is intentionally light on
+      # constraints, and batching avoids noisy PRs.
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    # Route the PRs to the maintainer for the research-linked review.
+    assignees:
+      - "HossamBalaha"
+    # A plain prefix — `include: "scope"` would produce the doubled
+    # "chore(deps)(deps): …" titles.
+    commit-message:
+      prefix: "chore(deps)"
+
+  # GitHub Actions workflow versions (.github/workflows/**).
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      # Weekly is enough: action majors release on a slower cadence, and
+      # batching avoids noisy PRs.
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    # Route the PRs to the maintainer for the research-linked review.
+    assignees:
+      - "HossamBalaha"
+    # A plain prefix — `include: "scope"` would produce the doubled
+    # "chore(deps)(deps): …" titles.
+    commit-message:
+      prefix: "chore(deps)"
